@@ -1,6 +1,5 @@
-version: '3.8'
-
 services:
+  # 1. База данных
   db:
     image: pgvector/pgvector:pg16
     container_name: sandbox_postgres
@@ -9,10 +8,55 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: sandbox
     ports:
-      - "5433:5432" # Используем 5433 на хосте, чтобы не конфликтовать, если 5432 занят другой базой
+      - "5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data  # <-- ВОТ ЭТА СТРОКА
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U user -d sandbox" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Бэкенд (FastAPI)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: rag_backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Внутри Docker база доступна по имени сервиса 'db', а не 'localhost'
+      - DB__URL=postgresql://user:password@db:5432/sandbox
+      # Стучимся в Ollama на хосте (твоем компьютере)
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3. Фронтенд (Streamlit)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: rag_frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+
+  # 4. Ollama
+#  ollama:
+#    image: ollama/ollama
+#    container_name: rag_ollama
+#    ports:
+#      - "11434:11434"
+#    volumes:
+#      - ollama_data:/root/.ollama
 
 volumes:
   pgdata:
+  ollama_data:
   

@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Устанавливаем только то, что нужно для фронта
+RUN pip install --no-cache-dir streamlit requests
+
+# Копируем только файл фронтенда
+COPY frontend.py .
+
+CMD ["streamlit", "run", "frontend.py", "--server.port=8501", "--server.address=0.0.0.0"]
