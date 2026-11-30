@@ -1,0 +1,15 @@
+repos:
+-   repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.2.2
+    hooks:
+    -   id: ruff
+        args: [--fix] # Автоматически исправлять, что можно
+    -   id: ruff-format # Форматировать код (как Black)
+
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+    -   id: trailing-whitespace # Убирает лишние пробелы в конце строк
+    -   id: end-of-file-fixer # Добавляет пустую строку в конец файла
+    -   id: check-yaml # Проверяет валидность YAML (твой ci.yml)
+    -   id: check-added-large-files # Не дает закоммитить файлы > 500KB (чтобы не пушить модели)

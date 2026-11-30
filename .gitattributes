@@ -1,0 +1,12 @@
+# Автоматически определять текстовые файлы и нормализовать переводы строк (LF)
+* text=auto eol=lf
+
+# Явно указать, что это бинарные файлы (чтобы Git не пытался их diff'ить)
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pkl binary
+*.pt binary
+
+# Не показывать диффы для сгенерированных файлов (например, poetry.lock или uv.lock)
+uv.lock linguist-generated=true
