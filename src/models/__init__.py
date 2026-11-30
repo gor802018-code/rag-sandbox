@@ -1,0 +1,1 @@
+from src.models.apartement import ApartmentVector
