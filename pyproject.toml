@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlp-embedding-sandbox"
+version = "0.1.0"
+description = "RAG sandbox with NLP embeddings and pgvector"
+readme = "README.md"
+requires-python = ">=3.11" # <-- Streamlit 1.67 требует 3.11
+dependencies = [
+    # Web framework
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "streamlit>=1.31.0",
+    "requests>=2.31.0",
+    # Database
+    "sqlalchemy>=2.0.25",
+    "pgvector>=0.2.4",
+    "psycopg2-binary>=2.9.9",
+    "psycopg[binary]>=3.1.0",
+    # Embeddings & ML
+    "sentence-transformers>=2.5.1",
+    "numpy>=1.24.0",
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.10.0",
+    "pandas>=2.0.0",
+    # LLM
+    "langchain-core>=0.1.0",
+    "langchain-ollama>=0.0.1",
+    "langchain-gigachat>=0.1.0",
+    "ollama>=0.1.0",
+    # Validation & config
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
