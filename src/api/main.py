@@ -1,8 +1,9 @@
 # Импорты
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from src.api.routes import router # Роутер
-from src.core.exceptions import AppException, EmptyQueryError # ошибки
+from src.api.routes import router  # Роутер
+from src.core.exceptions import AppException, EmptyQueryError  # ошибки
+from src.core.messages import ERROR_DB_UNAVAILABLE
 from sqlalchemy.exc import OperationalError
 
 # 1. Создаем приложение
@@ -18,27 +19,31 @@ app.include_router(router)
 # Если в коде вылетит ошибка EmptyQueryError (из-за пустого запроса),
 # Охрана перехватит её и вернет клиенту JSON: {"detail": "Запрос пустой"} и код 400.
 
+
 @app.exception_handler(EmptyQueryError)
 async def empty_query_handler(request: Request, exc: EmptyQueryError):
     return JSONResponse(status_code=400, content={"detail": exc.message})
+
 
 @app.exception_handler(AppException)
 async def app_exception_handler(request: Request, exc: AppException):
     return JSONResponse(status_code=500, content={"detail": exc.message})
 
+
 @app.exception_handler(OperationalError)
 async def db_connection_error_handler(request: Request, exc: OperationalError):
-    # Если упала база, не пугаем пользователя 500-й ошибкой
+    # Если упала база, не пугаем пользователя 503-й ошибкой
     return JSONResponse(
-        status_code=503, # Service Unavailable
-        content={"detail": "Извините, база знаний временно недоступна. Попробуйте позже."}
+        status_code=503,  # Service Unavailable
+        content={"detail": ERROR_DB_UNAVAILABLE},
     )
+
 
 # 4. Простой эндпоинт для проверки, что сервер жив
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
 
+
 # uvicorn main:app --reload
 # Запуск приложения
-

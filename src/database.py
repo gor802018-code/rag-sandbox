@@ -1,14 +1,11 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from src.core.config import  settings
+from src.core.config import settings
 
-engine = create_engine(settings.DATABASE_URL)
+engine = create_engine(settings.DATABASE.URL)
 # Создаем движок (engine) для подключения к БД
 
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 # Создаем фабрику сессий (через них мы будем делать запросы)
 # Каждый раз, когда мы делаем SessionLocal(),
 # мы получаем новую сессию (как будто открываем новое окно в базу).

@@ -4,6 +4,7 @@ from src.repositories.apartament import ApartmentRepository
 from src.services.embedding import Embedding as EmbeddingService
 from src.models.apartement import ApartmentVector
 from src.core.exceptions import EmptyQueryError
+from src.core.messages import ERROR_EMPTY_QUERY
 
 
 class SearchService:
@@ -20,7 +21,7 @@ class SearchService:
         Возвращает список кортежей (квартира, score).
         """
         if not query or not query.strip():
-            raise EmptyQueryError("Запрос не может быть пустым")
+            raise EmptyQueryError(ERROR_EMPTY_QUERY)
 
         # ВАЖНО: используем encode_query с префиксом 'query:',
         # иначе качество поиска упадет (модель E5 требует этого).

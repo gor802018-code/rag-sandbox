@@ -5,3 +5,5 @@ __pycache__/
 .env.py
 
 /theory/
+/src/avito_prices.db
+/src/storage/
