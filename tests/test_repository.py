@@ -1,15 +1,14 @@
-import pytest
-from src.repositories.apartament import ApartmentRepository
-from src.schemas.aprtament import ApartmentRequest
-from src.services.embedding import Embedding as EmbeddingService
+from src.repositories.apartment import ApartmentRepository
+from src.schemas.apartment import ApartmentRequest
+from src.services.embedding_service import Embedding as EmbeddingService
 
 
-def test_create_and_find(db_session): # db_session берется из conftest.py
+def test_create_and_find(db_session):  # db_session берется из conftest.py
     repo = ApartmentRepository(db_session)
     embed = EmbeddingService()
 
     # 1. Создаем
-    data = ApartmentRequest(description='Светлая студия с ремонтом')
+    data = ApartmentRequest(description="Светлая студия с ремонтом")
     vector = embed.encode_passage(data.description)
     apt = repo.create(data, vector)
 
@@ -17,7 +16,7 @@ def test_create_and_find(db_session): # db_session берется из conftest.
     assert apt.id is not None
 
     # 3. Ищем
-    query_vec = embed.encode_passage('Хочу студию')
+    query_vec = embed.encode_passage("Хочу студию")
     results = repo.find_similar(query_vec)
 
     # 4. Проверяем что что-то нашли

@@ -1,8 +1,8 @@
 import random
-from src.services.embedding import Embedding as EmbeddingService
-from src.repositories.apartament import ApartmentRepository
+from src.services.embedding_service import Embedding as EmbeddingService
+from src.repositories.apartment import ApartmentRepository
 from src.database import SessionLocal
-from src.schemas.aprtament import ApartmentRequest
+from src.schemas.apartment import ApartmentRequest
 from src.core.config import settings
 
 # Шаблоны для генерации

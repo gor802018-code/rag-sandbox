@@ -5,7 +5,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_ollama.chat_models import ChatOllama
 
 from src.services.filter_service import ResultFilter
-from src.services.search_services import SearchService
+from src.services.search_service import SearchService
 from src.core.config import settings
 from src.core.messages import (
     SYSTEM_PROMPT_CHAT,

@@ -1,17 +1,19 @@
-from pydantic import BaseModel, Field
+from typing import Optional
 
-from src.core.config import settings
+from pydantic import BaseModel, Field
 
 
 class ApartmentRequest(BaseModel):
     """Схема для создания новой квартиры"""
 
-    description: str = Field(
-        ...,
-        min_length=1,
-        max_length=settings.SCHEMA.APARTMENT_DESCRIPTION_MAX_LENGTH,
-        description="Описание квартиры",
-    )
+    description: str = Field(..., min_length=1, max_length=1000)
+    # Добавляем структурированные поля (все опциональные)
+    price: Optional[int] = None
+    rooms: Optional[int] = None
+    area: Optional[float] = None
+    floor: Optional[int] = None
+    district: Optional[str] = None
+    source_url: Optional[str] = None
 
 
 class ApartmentResponse(BaseModel):
