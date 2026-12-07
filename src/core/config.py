@@ -43,6 +43,10 @@ class ParserSettings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="PARSER__")
 
+    REGION: str = "moskva"
+
+    LIMIT: int = 20
+
 
 class SchemaSettings(BaseSettings):
     """Настройки схем"""
