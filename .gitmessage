@@ -1,7 +1,0 @@
-refactor: centralize config with nested classes, extract messages, update import paths
-
-- Restructure config.py with nested settings classes
-- Add env var prefixes (DB__, LLM__, SEARCH__, etc.)
-- Extract error messages and prompts to src/core/messages.py
-- Update all import paths to use nested settings
-- Replace hardcoded max_length in Pydantic schemas with settings

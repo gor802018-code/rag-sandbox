@@ -44,7 +44,6 @@ class DataCleaner:
     def clean_item(
         cls, raw_item: Any, use_llm: bool = False
     ) -> Optional[Dict[str, Any]]:
-        # TODO: реализовать парсинг raw_item (URL, цена, заголовок)
         # Если use_llm=True, раскомментировать проверку ниже:
         # if use_llm and not cleaner._is_valid_by_llm(raw_item.get("title", "")):
         #     logger.info(f"LLM отсеяла: {raw_item.get('title')}")
