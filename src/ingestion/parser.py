@@ -41,16 +41,14 @@ class AvitoParser:
             )
 
         try:
-            # Запускаем поиск. Обрати внимание: avito-sdk может не поддерживать limit напрямую,
-            # тогда он вернет первую страницу (обычно это 50 объявлений).
-            # Мы просто обрежем результат вручную.
+            # Получаем результаты от SDK
             results = self.client.search(query=query, region=region)
 
-            # Обрезаем до нужного лимита
-            results = results[:limit]
+            # Превращаем генератор в список
+            results_list = list(results)
 
-            logger.info(f"AvitoParser: найдено {len(results)} объявлений")
-            return results
+            # Теперь срез работает
+            return results_list[:limit]
 
         except Exception as e:
             logger.error(f"AvitoParser: ошибка парсинга - {e}")

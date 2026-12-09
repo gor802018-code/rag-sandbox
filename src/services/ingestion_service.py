@@ -54,7 +54,6 @@ class IngestionService:
         # 2. Открываем сессию БД
         db = SessionLocal()
         repo = ApartmentRepository(db)
-        saved_count = 0
 
         saved_count = 0
         for item in raw_items:
@@ -98,3 +97,5 @@ class IngestionService:
 
         db.close()
         logger.info(f"Успешно сохранено: {saved_count} квартир")
+
+        return saved_count
