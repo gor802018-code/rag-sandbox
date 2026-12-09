@@ -94,6 +94,8 @@ class ApartmentRepository:
         # Соединяем 2 словаря, получая 1, состоящий из все параметров квартиры
         filters.update(hard_filters)
 
+        return filters
+
     def find_by_dynamic_filters(self, extracted: ExtractFilter, limit: int = 5):
         filters = self._prepare_filters(extracted)
 
