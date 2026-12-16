@@ -30,8 +30,8 @@ class QueryParser:
                         Все остальные параметры (area, floor, has_balcony) положи в 'extra_filters'.
                         В 'semantic_query' верни текст без цифр.
 
-                        Пример: "двушка до 15 млн на 5 этаже"
-                        -> rooms: 2, max_price: 15000000, extra_filters: {{"floor": 5}}, semantic_query: "двушка"
+                        Пример: "трешка площадью от 100 квадратов до 150 млн"
+                        -> rooms: 3, max_price: 15000000, extra_filters: {"min_area": 100}, semantic_query: "трешка"
                         """,
                 ),
                 ("human", "{query}"),
