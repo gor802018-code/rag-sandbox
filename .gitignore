@@ -7,3 +7,5 @@ __pycache__/
 /theory/
 /src/avito_prices.db
 /src/storage/
+/avito_prices.db
+/storage/logs/avito_sdk.log
