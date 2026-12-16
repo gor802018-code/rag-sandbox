@@ -37,7 +37,7 @@ class ExtractFilter(BaseModel):
 
     semantic_query: str = Field(
         ...,
-        description="Очищенный текстовый запр ос для векторного поиска (без цифр и фильтров)",
+        description="Очищенный текстовый запрос для векторного поиска (без цифр и фильтров)",
     )
 
     @field_validator("semantic_query")
@@ -55,3 +55,20 @@ class ExtractFilter(BaseModel):
         # Избавляемся от лишних пробелов
 
         return result
+
+    # Валидатор для одиночных полей (district)
+    @field_validator("district", mode="before")
+    @classmethod
+    def empty_str_to_none(cls, v):
+        if v.strip() == "":
+            return None
+        return v
+
+    # Валидатор для словаря extra_filters
+    @field_validator("filters", mode="before")
+    @classmethod
+    def clean_extra_filters(cls, v: dict) -> dict:
+        if not isinstance(v, dict):
+            return v
+        # Убираем пустые строки и None из словаря
+        return {k: val for k, val in v.items() if val is not None and val != ""}

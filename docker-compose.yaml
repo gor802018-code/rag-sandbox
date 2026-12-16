@@ -28,8 +28,8 @@ services:
     environment:
       # Внутри Docker база доступна по имени сервиса 'db', а не 'localhost'
       - DB__URL=postgresql://user:password@db:5432/sandbox
-      # Стучимся в Ollama на хосте (твоем компьютере)
-      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      # Стучимся в Ollama на хосте
+      - LLM__BASE_URL=http://host.docker.internal:11434
     depends_on:
       db:
         condition: service_healthy
@@ -59,4 +59,3 @@ services:
 volumes:
   pgdata:
   ollama_data:
-  
